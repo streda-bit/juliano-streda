@@ -99,12 +99,13 @@
   <!-- 0 · boas-vindas -->
   <section class="step" data-title="Boas-vindas">
     <div class="me"><img id="me" alt="Juliano Streda"><div><b>Juliano Streda</b><span>estrategista digital</span></div></div>
-    <h1>Vamos montar sua página profissional.</h1>
-    <p class="lead">São 7 etapas rápidas, uns 10 minutos. Com essas respostas eu já consigo começar a criar sua página.</p>
+    <h1>Vamos montar seu currículo online.</h1>
+    <p class="lead">São 8 etapas rápidas, uns 15 minutos. Com essas respostas eu monto uma página que mostra sua trajetória e passa credibilidade pra quem te procura.</p>
     <div class="note">
       <p><b>Deixe separado antes de começar:</b></p>
       <ul>
         <li>Seu número de registro no conselho, se sua profissão tiver</li>
+        <li>Onde você já trabalhou e o que fez de mais marcante</li>
         <li>2 ou 3 fotos suas com boa luz</li>
         <li>Sua logo, se tiver</li>
       </ul>
@@ -241,9 +242,45 @@
     </div>
   </section>
 
-  <!-- 5 · sobre você -->
-  <section class="step" data-title="Sobre você">
+  <!-- 5 · trajetória -->
+  <section class="step" data-title="Trajetória">
     <span class="hand">etapa 5</span>
+    <h2>Sua trajetória</h2>
+    <p class="lead">É aqui que sua página ganha credibilidade. Conte onde você trabalha, por onde já passou e o que fez de mais marcante.</p>
+    <div class="field">
+      <label class="q" for="atual">Onde você trabalha hoje <small>opcional</small></label>
+      <input type="text" id="atual" name="Trabalho atual" placeholder="Ex.: preparador físico no Centro de Padel X, em Balneário Camboriú">
+    </div>
+    <div class="field">
+      <label class="q" for="exp">Experiências anteriores <small>opcional</small></label>
+      <p class="help">Uma por linha: onde, o que você fazia e mais ou menos quando.</p>
+      <textarea id="exp" name="Experiências anteriores" placeholder="Ex.: Academia Y, personal trainer, 2019 a 2022"></textarea>
+    </div>
+    <div class="field" data-req>
+      <label class="q" for="dest">Trabalhos e conquistas que se destacam</label>
+      <p class="help">Projetos, clientes, equipes, viagens, cargos, números. Tudo que você teria orgulho de mostrar.</p>
+      <textarea id="dest" name="Destaques" placeholder="Ex.: preparador físico da seleção brasileira de padel; duas temporadas em Doha, no Catar"></textarea>
+      <p class="errmsg">Conte pelo menos um trabalho ou conquista.</p>
+    </div>
+    <div class="field">
+      <label class="q" for="prem">Prêmios, certificações ou publicações <small>opcional</small></label>
+      <textarea id="prem" name="Prêmios e certificações"></textarea>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label class="q" for="idi">Idiomas <small>opcional</small></label>
+        <input type="text" id="idi" name="Idiomas" placeholder="Ex.: inglês fluente">
+      </div>
+      <div class="field">
+        <label class="q" for="lnk">Links <small>opcional</small></label>
+        <input type="text" id="lnk" name="Links" placeholder="LinkedIn, Lattes, portfólio">
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · sobre você -->
+  <section class="step" data-title="Sobre você">
+    <span class="hand">etapa 6</span>
     <h2>Um pouco sobre você</h2>
     <p class="lead">Escreva do seu jeito. Eu ajusto o texto e, se sua profissão tiver conselho, confiro com as regras dele.</p>
     <div class="field" data-req>
@@ -263,9 +300,9 @@
     </div>
   </section>
 
-  <!-- 6 · visual -->
+  <!-- 7 · visual -->
   <section class="step" data-title="Visual">
-    <span class="hand">etapa 6</span>
+    <span class="hand">etapa 7</span>
     <h2>A cara da sua página</h2>
     <p class="lead">Pra página combinar com você.</p>
     <div class="field" data-group="tom">
@@ -311,9 +348,9 @@
     </div>
   </section>
 
-  <!-- 7 · combinados -->
+  <!-- 8 · combinados -->
   <section class="step" data-title="Combinados">
-    <span class="hand">etapa 7</span>
+    <span class="hand">etapa 8</span>
     <h2>Nossos combinados</h2>
     <p class="lead">Sua página sai de graça porque faz parte do meu lançamento. Em troca, combinamos três coisas.</p>
     <div class="field" data-req data-group="ok1">
@@ -404,6 +441,7 @@
     if (g.length) return [...g].some(x => x.checked);
     const el = field.querySelector("input,textarea");
     if (el.id === "sobre") return el.value.trim().length >= 30;
+    if (el.id === "dest") return el.value.trim().length >= 10;
     return el.value.trim().length > 0;
   }
   function checkStep(i){
